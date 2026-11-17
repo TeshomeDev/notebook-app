@@ -1,4 +1,3 @@
-
 import { stateManager } from "../state/state.js";
 import { useCases } from "../use-cases/use-cases.js";
 import { insertClipboardData } from "../ui/helpers.js";
@@ -10,52 +9,44 @@ const elements = {
   noteEditor: document.querySelector('[data-action="note-editor"]'),
 };
 
-
 export function registerEditorEvents() {
-  elements.activeNoteTitle.addEventListener("input", () => {
-
+  const handleTitleInput = () => {
     stateManager.dispatch({
       type: "TITLE_UPDATED",
-      payload: { title: elements.activeNoteTitle.textContent }
+      payload: { title: elements.activeNoteTitle.textContent },
     });
-  });
+  };
 
-
-  elements.activeNoteTitle.addEventListener("blur", (e) => {
+  const handleTitleBlur = (e) => {
     e.target.scrollLeft = 0;
-  });
+  };
 
-
-  elements.activeNoteTitle.addEventListener("keydown", (e) => {
+  const handleTitleKeydown = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
       elements.activeNoteTitle.blur();
       elements.noteEditor.focus();
     }
-  });
+  };
 
-
-  elements.noteEditor.addEventListener("input", (e) => {
-
+  const handleContentInput = () => {
     stateManager.dispatch({
       type: "CONTENT_UPDATED",
-      payload: { content: elements.noteEditor.innerHTML }
+      payload: { content: elements.noteEditor.innerHTML },
     });
-  });
+  };
 
-
-  elements.noteEditor.addEventListener("paste", (e) => {
+  const handleContentPaste = (e) => {
     e.preventDefault();
 
-    insertClipboardData(e.clipboardData)
+    insertClipboardData(e.clipboardData);
     stateManager.dispatch({
       type: "CONTENT_UPDATED",
-      payload: { content: elements.noteEditor.innerHTML }
+      payload: { content: elements.noteEditor.innerHTML },
     });
-  });
+  };
 
-
-  document.addEventListener("click", (e) => {
+  const handleDocumentClick = (e) => {
     if (!stateManager.getState().isEditMode) return;
 
     const isInsideTarget = e.target.closest(`
@@ -65,8 +56,24 @@ export function registerEditorEvents() {
       .edit-button,
       .hide-footer-button
       `);
-    if(isInsideTarget) return;
+    if (isInsideTarget) return;
 
     useCases.stopEditing();
-  });
+  };
+
+  elements.activeNoteTitle.addEventListener("input", handleTitleInput);
+  elements.activeNoteTitle.addEventListener("blur", handleTitleBlur);
+  elements.activeNoteTitle.addEventListener("keydown", handleTitleKeydown);
+  elements.noteEditor.addEventListener("input", handleContentInput);
+  elements.noteEditor.addEventListener("paste", handleContentPaste);
+  document.addEventListener("click", handleDocumentClick);
+
+  return function unregisterEditorEvents() {
+    elements.activeNoteTitle.removeEventListener("input", handleTitleInput);
+    elements.activeNoteTitle.removeEventListener("blur", handleTitleBlur);
+    elements.activeNoteTitle.removeEventListener("keydown", handleTitleKeydown);
+    elements.noteEditor.removeEventListener("input", handleContentInput);
+    elements.noteEditor.removeEventListener("paste", handleContentPaste);
+    document.removeEventListener("click", handleDocumentClick);
+  };
 }

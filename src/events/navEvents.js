@@ -2,9 +2,11 @@ import { renderFeature } from "../ui/router.js";
 
 export function registerNavEvents() {
   const nav = document.querySelector(".app-nav");
-  if (!nav) return;
+  if (!nav) {
+    return () => {};
+  }
 
-  nav.addEventListener("click", (event) => {
+  const handleNavClick = (event) => {
     const link = event.target.closest(".app-nav__link");
 
     if (!link) return;
@@ -14,13 +16,21 @@ export function registerNavEvents() {
     const featureName = href.replace("#/", "");
 
     renderFeature(featureName);
-  });
+  };
 
-  window.addEventListener("hashchange", () => {
+  const handleHashChange = () => {
     const hash = window.location.hash;
     if (hash.startsWith("#/")) {
       const featureName = hash.replace("#/", "");
       renderFeature(featureName);
     }
-  });
+  };
+
+  nav.addEventListener("click", handleNavClick);
+  window.addEventListener("hashchange", handleHashChange);
+
+  return function unregisterNavEvents() {
+    nav.removeEventListener("click", handleNavClick);
+    window.removeEventListener("hashchange", handleHashChange);
+  };
 }

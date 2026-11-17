@@ -24,10 +24,14 @@ async function initializeApplication() {
   initNoticeHiddenSubscription();
   await stateManager.initializeAppState();
 
-  registerEditorEvents();
-  registerSidebarEvents();
-  registerToolbarEvents();
-  registerNavEvents();
+  const cleanups = [
+    registerEditorEvents(),
+    registerSidebarEvents(),
+    registerToolbarEvents(),
+    registerNavEvents(),
+  ];
+
+  window.__globalCleanup = cleanups;
 }
 
 document.addEventListener("DOMContentLoaded", initializeApplication);

@@ -20,77 +20,82 @@ const elements = {
   arrowRight: document.querySelector('[data-icon="arrowRight"]'),
 };
 
+const desktopQuery = window.matchMedia("(min-width: 768px)");
+
 export function registerToolbarEvents() {
-  const isOnMobile = window.innerWidth < 768;
+  const handleEditClick = () => {
+    useCases.startEditing();
+    putCursorAtEnd(elements.noteEditor);
 
-  if (isOnMobile) {
-    elements.editButton.addEventListener("click", () => {
-      useCases.startEditing();
-      putCursorAtEnd(elements.noteEditor);
-      elements.editButton.setAttribute("inert", "");
-      elements.lock.setAttribute("inert", "");
+    if (desktopQuery.matches) return;
 
-      elements.arrowLeft.style.display = "block";
-      elements.arrowRight.style.display = "none";
-    });
+    elements.editButton.setAttribute("inert", "");
+    elements.lock.setAttribute("inert", "");
 
-    elements.lock.addEventListener("click", () => {
-      useCases.stopEditing();
-      elements.lock.setAttribute("inert", "");
-      elements.editButton.setAttribute("inert", "");
+    elements.arrowLeft.style.display = "block";
+    elements.arrowRight.style.display = "none";
+  };
 
-      elements.arrowLeft.style.display = "none";
-      elements.arrowRight.style.display = "block";
-    });
-  } else {
-    elements.editButton.addEventListener("click", () => {
-      useCases.startEditing();
-      putCursorAtEnd(elements.noteEditor);
-    });
+  const handleLockClick = () => {
+    useCases.stopEditing();
 
-    elements.lock.addEventListener("click", () => {
-      useCases.stopEditing();
-    });
-  }
+    if (desktopQuery.matches) return;
 
-  elements.toggleCardButton.addEventListener("click", (e) => {
+    elements.lock.setAttribute("inert", "");
+    elements.editButton.setAttribute("inert", "");
+
+    elements.arrowLeft.style.display = "none";
+    elements.arrowRight.style.display = "block";
+  };
+
+  const handleToolbarToggle = (e) => {
     e.stopPropagation();
     toggleToolbar();
-  });
+  };
 
-  elements.noteCardFooter.addEventListener("click", (e) => {
+  const handleNoteFooterClick = (e) => {
     const clickedEditButton = e.target.closest('[data-action="edit-button"]');
     const clickedReadButton = e.target.closest('[data-action="lock-button"]');
 
     if (clickedEditButton || clickedReadButton) {
-      const isOnMobile = window.innerWidth < 768;
-      if (isOnMobile) {
+      if (desktopQuery.matches) {
+        elements.editButton.removeAttribute("inert");
+        elements.lock.removeAttribute("inert");
+      } else {
         elements.editButton.setAttribute("inert", "");
         elements.lock.setAttribute("inert", "");
-
-        elements.arrowLeft.style.display = "block";
-        elements.arrowRight.style.display = "none";
-      } else {
-        elements.editButton.removeAttribute("inert", "");
-        elements.lock.removeAttribute("inert", "");
-
-        elements.arrowLeft.style.display = "block";
-        elements.arrowRight.style.display = "none";
       }
+
+      elements.arrowLeft.style.display = "block";
+      elements.arrowRight.style.display = "none";
+
       closeToolbar();
     }
-  });
+  };
 
-  const desktopQuery = window.matchMedia("(min-width: 768px)");
-
-  desktopQuery.addEventListener("change", () => {
+  const handleMediaChange = () => {
     updateInertAttributeOnDesktop(desktopQuery);
-  });
+  };
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const isOnMobile = window.innerWidth < 768;
-    if (isOnMobile) {
+  const handleDomContentLoad = () => {
+    if (!desktopQuery.matches) {
       addInert();
     }
-  });
+  };
+
+  elements.editButton.addEventListener("click", handleEditClick);
+  elements.lock.addEventListener("click", handleLockClick);
+  elements.toggleCardButton.addEventListener("click", handleToolbarToggle);
+  elements.noteCardFooter.addEventListener("click", handleNoteFooterClick);
+  desktopQuery.addEventListener("change", handleMediaChange);
+  window.addEventListener("DOMContentLoaded", handleDomContentLoad);
+
+  return function unregisterToolbarEvents() {
+    elements.editButton.removeEventListener("click", handleEditClick);
+    elements.lock.removeEventListener("click", handleLockClick);
+    elements.toggleCardButton.removeEventListener("click", handleToolbarToggle);
+    elements.noteCardFooter.removeEventListener("click", handleNoteFooterClick);
+    desktopQuery.removeEventListener("change", handleMediaChange);
+    window.removeEventListener("DOMContentLoaded", handleDomContentLoad);
+  };
 }
