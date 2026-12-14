@@ -68,6 +68,8 @@ export const storageManager = {
   async saveNotes(notesToSave) {
     if (!Array.isArray(notesToSave)) return;
     localStorage.setItem(this.keys.notes, JSON.stringify(notesToSave));
+
+
   },
 
   async saveActiveNoteId(noteId) {

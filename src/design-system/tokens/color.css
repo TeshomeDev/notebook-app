@@ -60,6 +60,8 @@
   --color-background: var(--gray-50);
   --color-background-popover: var(--gray-200);
   --color-background-notice: var(--blue-300);
+  --color-background-dark: var(--gray-300);
+  --color-background-light-dark: var(--gray-200);
   --color-surface: var(--gray-00);
   --color-hover-light: var(--blue-200);
   --color-hover: var(--blue-300);
@@ -71,10 +73,12 @@
   --color-text-inverse: var(--gray-00);
   /* border */
   --color-border: var(--gray-200);
+  --color-border-dark: var(--gray-300);
   --color-border-focus: var(--color-primary);
   --color-scrollbar: var(--gray-300);
   /* actions */
   --color-primary: var(--blue-600);
+  --color-primary-dark: var(--blue-900);
   --color-primary-hover: var(--blue-700);
   --color-primary-active: var(--blue-800);
   --color-primary-subtle: var(--blue-200);
@@ -84,11 +88,15 @@
   --color-success-subtle: var(--green-100);
   --color-success-strong: var(--green-800);
 
+  --color-notice: var(--blue-600);
+  --color-notice-subtle: var(--blue-100);
+  --color-notice-strong: var(--blue-800);
+
   --color-warning: var(--amber-600);
   --color-warning-subtle: var(--amber-100);
   --color-warning-strong: var(--amber-800);
 
-  --color-error: var(--red-600);
-  --color-error-subtle: var(--red-100);
-  --color-error-strong: var(--red-800);
+  --color-danger: var(--red-600);
+  --color-danger-subtle: var(--red-100);
+  --color-danger-strong: var(--red-800);
 }

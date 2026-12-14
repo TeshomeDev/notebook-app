@@ -1,24 +1,27 @@
-
-
 import { putCursorAtEnd } from "./helpers.js";
-import { subscribe } from "../state/state.js";
-import { renderEmptyEditorState, renderNoteEditorState } from "./layout.js";
-
-
-const elements = {
-  emptyEditorCard: document.querySelector('[data-editor-state="welcome"]'),
-  noteEditorCard: document.querySelector('[data-editor-state="note-editor"]'),
-  activeNoteTitle: document.querySelector(".editable--title"),
-  noteEditor: document.querySelector('[data-action="note-editor"]'),
-};
+import { stateManager, subscribe } from "../state/state.js";
+import {
+  renderEmptyEditorState,
+  renderInactiveNoteEditorState,
+  renderNoteEditorState,
+} from "./layout.js";
 
 export function renderEditor(state) {
+  const elements = {
+    emptyEditorCard: document.querySelector('[data-editor-state="welcome"]'),
+    noteEditorCard: document.querySelector('[data-editor-state="note-editor"]'),
+    activeNoteTitle: document.querySelector(".editable--title"),
+    noteEditor: document.querySelector('[data-action="note-editor"]'),
+  };
   const activeNoteId = state.activeNoteId;
-  const currentNote = state.notes.find(n => n.id === activeNoteId);
+  const currentNote = state.notes.find((n) => n.id === activeNoteId);
   const isEditMode = state.isEditMode;
 
-  if (!currentNote) {
+  if (!currentNote && state.notes.length === 0) {
     renderEmptyEditorState();
+    return;
+  } else if (!currentNote && state.notes.length !== 0) {
+    renderInactiveNoteEditorState();
     return;
   } else {
     renderNoteEditorState();
@@ -45,11 +48,11 @@ export function renderEditor(state) {
 
   if (isEditing) {
     const isAlreadyEditing =
-    document.activeElement !== activeNoteTitle ||
-    document.activeElement !== noteEditor;
+      document.activeElement !== activeNoteTitle ||
+      document.activeElement !== noteEditor;
 
-    if(!isAlreadyEditing) {
-      if(activeNoteTitle.textContent === "") {
+    if (!isAlreadyEditing) {
+      if (activeNoteTitle.textContent === "") {
         activeNoteTitle.focus();
         putCursorAtEnd(activeNoteTitle);
       } else {
@@ -60,24 +63,23 @@ export function renderEditor(state) {
   }
 }
 
-
 // Subscription
 let editorPreviousActiveNoteId = null;
 let editorPreviousIsEditMode = null;
-let editorPreviousActiveDraft = null;
+let previousNotes = null;
 
 export function initEditorSubscription() {
-  subscribe((state) => {
-
+  renderEditor(stateManager.getState());
+  return subscribe((state) => {
     const hasNoteChanged = editorPreviousActiveNoteId !== state.activeNoteId;
     const hasEditModeChanged = editorPreviousIsEditMode !== state.isEditMode;
-    const hasDraftChanged = editorPreviousActiveDraft !== state.activeDraft;
+    const hasNotesChanged = previousNotes !== state.notes.length;
 
-      if (hasNoteChanged || hasDraftChanged || hasEditModeChanged) {
-        editorPreviousActiveNoteId = state.activeNoteId;
-        editorPreviousIsEditMode = state.isEditMode;
-        editorPreviousActiveDraft = state.activeDraft;
-        renderEditor(state);
-      }
+    if (hasNoteChanged || hasEditModeChanged || hasNotesChanged) {
+      editorPreviousActiveNoteId = state.activeNoteId;
+      editorPreviousIsEditMode = state.isEditMode;
+      previousNotes = state.notes.length;
+      renderEditor(state);
+    }
   });
 }

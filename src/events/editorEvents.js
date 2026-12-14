@@ -2,14 +2,15 @@ import { stateManager } from "../state/state.js";
 import { useCases } from "../use-cases/use-cases.js";
 import { insertClipboardData } from "../ui/helpers.js";
 
-const elements = {
-  emptyEditorCard: document.querySelector('[data-editor-state="welcome"]'),
-  noteEditorCard: document.querySelector('[data-editor-state="note-editor"]'),
-  activeNoteTitle: document.querySelector(".editable--title"),
-  noteEditor: document.querySelector('[data-action="note-editor"]'),
-};
-
 export function registerEditorEvents() {
+  const elements = {
+    emptyEditorCard: document.querySelector('[data-editor-state="welcome"]'),
+    noteEditorCard: document.querySelector('[data-editor-state="note-editor"]'),
+    activeNoteTitle: document.querySelector(".editable--title"),
+    noteEditor: document.querySelector('[data-action="note-editor"]'),
+    backBtn: document.querySelector("#editor-group__back-btn"),
+
+  };
   const handleTitleInput = () => {
     stateManager.dispatch({
       type: "TITLE_UPDATED",
@@ -47,18 +48,21 @@ export function registerEditorEvents() {
   };
 
   const handleDocumentClick = (e) => {
+    e.stopPropagation();
     if (!stateManager.getState().isEditMode) return;
 
     const isInsideTarget = e.target.closest(`
-      .editable--title,
-      .note-editor,
-      .add-note-button,
-      .edit-button,
-      .hide-footer-button
+      .editor-group,
+      .add-note-button
+
       `);
     if (isInsideTarget) return;
 
     useCases.stopEditing();
+  };
+
+  const handleDeselectedNote = () => {
+    stateManager.dispatch({ type: "NOTE_DESELECTED" });
   };
 
   elements.activeNoteTitle.addEventListener("input", handleTitleInput);
@@ -66,6 +70,7 @@ export function registerEditorEvents() {
   elements.activeNoteTitle.addEventListener("keydown", handleTitleKeydown);
   elements.noteEditor.addEventListener("input", handleContentInput);
   elements.noteEditor.addEventListener("paste", handleContentPaste);
+  elements.backBtn.addEventListener("click", handleDeselectedNote);
   document.addEventListener("click", handleDocumentClick);
 
   return function unregisterEditorEvents() {
@@ -74,6 +79,7 @@ export function registerEditorEvents() {
     elements.activeNoteTitle.removeEventListener("keydown", handleTitleKeydown);
     elements.noteEditor.removeEventListener("input", handleContentInput);
     elements.noteEditor.removeEventListener("paste", handleContentPaste);
+    elements.backBtn.removeEventListener("click", handleDeselectedNote);
     document.removeEventListener("click", handleDocumentClick);
   };
 }

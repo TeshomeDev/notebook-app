@@ -1,50 +1,25 @@
-import { syncHamburgerMenuState } from "./helpers.js";
-
-const elements = {
-  menu: document.querySelector(".hamburger-menu"),
-  sidebar: document.querySelector(".sidebar"),
-  noteList: document.querySelector(".note-list"),
-  activeNoteEditor: document.querySelector(".note-editor"),
-  noteEditorCard: document.querySelector('[data-editor-state="note-editor"]'),
-  emptyEditorCard: document.querySelector('[data-editor-state="welcome"]'),
-  noteEditor: document.querySelector('[data-action="note-editor"]'),
-  noteCardFooter: document.querySelector(".note-card__footer"),
-  toggleCardButton: document.querySelector(
-    '[data-action="toggle-card-button"]',
-  ),
-  editButton: document.querySelector(".edit-button"),
-  readButton: document.querySelector(".read-button"),
-  hideShowFooterButtons: document.querySelector(".hide-show-footer-buttons"),
-  arrowLeft: document.querySelector('[data-icon="arrowLeft"]'),
-  arrowRight: document.querySelector('[data-icon="arrowRight"]'),
-};
+import { showEditorState, syncHamburgerMenuState } from "./helpers.js";
 
 export function toggleMobileMenu() {
-  const isOpen = elements.sidebar.classList.toggle("is-menu-open");
-  const isOnMobile = window.innerWidth < 768;
-
-  if (isOpen && isOnMobile) {
-    elements.editButton.setAttribute("inert", "");
-    elements.readButton.setAttribute("inert", "");
-    elements.arrowLeft.style.display = "block";
-    elements.arrowRight.style.display = "none";
-    elements.hideShowFooterButtons.classList.add("hide-footer-button", isOpen);
-  }
+  const menu = document.querySelector(".hamburger-menu");
+  const appSidebar = document.querySelector(".app-sidebar");
+  const isOpen = appSidebar.classList.toggle("is-menu-open");
 
   syncHamburgerMenuState();
-  elements.menu.setAttribute("aria-expanded", String(isOpen));
-  elements.noteCardFooter.classList.add("hide-footer-card", isOpen);
+  menu.setAttribute("aria-expanded", String(isOpen));
 }
 
 export function closeMobileSidebar() {
-  elements.sidebar.classList.remove("is-menu-open");
+  const appSidebar = document.querySelector(".app-sidebar");
+  appSidebar.classList.remove("is-menu-open");
   syncHamburgerMenuState();
 }
 
 export function openDeleteBanner(noteContainer) {
+  const noteList = document.querySelector(".notes-feature__list");
   if (!noteContainer) return;
 
-  const openBanner = elements.noteList.querySelector(
+  const openBanner = noteList.querySelector(
     ".delete-banner-hidden:not(.hidden)",
   );
   if (openBanner) {
@@ -75,58 +50,34 @@ export function cancelDeletion(noteContainer) {
 }
 
 export function renderEmptyEditorState() {
-  elements.emptyEditorCard.classList.remove("hidden");
-  elements.noteEditorCard.classList.add("hidden");
+  showEditorState("welcome");
+}
+
+export function renderInactiveNoteEditorState() {
+  showEditorState("emptyNote");
 }
 
 export function renderNoteEditorState() {
-  elements.noteEditorCard.classList.remove("hidden");
-  elements.emptyEditorCard.classList.add("hidden");
+  showEditorState("editor");
 }
 
-export function toggleToolbar() {
-  elements.toggleCardButton.classList.toggle("hide-footer-button");
+// export function renderEditorMode(isEditMode) {
+//   const noteEditor = document.querySelector('[data-action="note-editor"]');
+//   noteEditor.contenteditable = isEditMode ? "true" : "false";
+// }
 
-  if (elements.toggleCardButton.classList.contains("hide-footer-button")) {
-    elements.noteCardFooter.classList.add("hide-footer-card");
-    elements.editButton.setAttribute("inert", "");
-    elements.readButton.setAttribute("inert", "");
+export function toggleAppsidebarCollapse() {
+  const appShell = document.querySelector(".js-app-shell");
+  const toggleBtn = document.querySelector(".js-appSidebar-toggle-btn");
 
-    elements.arrowLeft.style.display = "block";
-    elements.arrowRight.style.display = "none";
+  if (!appShell) return;
+
+  const isCollapsed = appShell.getAttribute("data-collapsed") === "true";
+  if (isCollapsed) {
+    appShell.setAttribute("data-collapsed", "false");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
   } else {
-    elements.noteCardFooter.classList.remove("hide-footer-card");
-    elements.editButton.removeAttribute("inert");
-    elements.readButton.removeAttribute("inert");
-
-    elements.arrowLeft.style.display = "none";
-    elements.arrowRight.style.display = "block";
+    appShell.setAttribute("data-collapsed", "true");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
   }
-
-  if (!elements.noteCardFooter.classList.contains("hide-footer-card")) {
-    closeMobileSidebar();
-  }
-}
-
-export function closeToolbar() {
-  elements.noteCardFooter.classList.add("hide-footer-card");
-}
-
-export function renderEditorMode(isEditMode) {
-  elements.noteEditor.contenteditable = isEditMode ? true : false;
-}
-
-export function updateInertAttributeOnDesktop(e) {
-  if (e.matches) {
-    elements.editButton.removeAttribute("inert");
-    elements.readButton.removeAttribute("inert");
-  } else {
-    elements.editButton.setAttribute("inert", "");
-    elements.readButton.setAttribute("inert", "");
-  }
-}
-
-export function addInert() {
-  elements.editButton.setAttribute("inert", "");
-  elements.readButton.setAttribute("inert", "");
 }

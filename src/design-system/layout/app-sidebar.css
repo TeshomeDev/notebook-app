@@ -1,11 +1,41 @@
 @import url("../tokens/index.css");
+.app-sidebar {
+  position: fixed;
+  left: -150%;
+  z-index: 9;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  scrollbar-width: thin;
+
+  border-right: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-surface);
+
+  transition: left 0.4s ease;
+}
 
 .app-sidebar__header {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
 
   padding: var(--space-sm) var(--space-md);
+}
+
+.app-sidebar__header::after {
+  content: "";
+  height: 2px;
+  width: 90%;
+
+  position: absolute;
+  left: 5%;
+  bottom: 0;
+  background: var(--color-border);
 }
 
 .app-sidebar__top {
@@ -24,7 +54,48 @@
   display: none;
 }
 
+.app-sidebar__close-btn {
+  width: var(--size-3);
+  height: var(--size-3);
+}
+
+.app-nav {
+  flex: 1;
+}
+
+.app-nav__text {
+  display: block;
+}
+
+.is-menu-open {
+  left: 0;
+}
+
 @media (min-width: 768px) {
+  .app-shell[data-collapsed="true"] .app-nav__text {
+    display: none;
+  }
+
+  .app-shell[data-collapsed="false"] .app-sidebar {
+    width: var(--size-8);
+  }
+
+  .app-shell[data-collapsed="true"] .app-sidebar {
+    width: var(--size-5);
+  }
+
+  .app-shell[data-collapsed="true"] .app-sidebar__controls {
+    margin: auto;
+  }
+
+  .app-sidebar {
+    grid-area: sidebar;
+    position: static;
+    height: 100%;
+
+    transition: width 0.3s ease;
+  }
+
   .app-sidebar__top .app-brand {
     display: none;
   }
@@ -36,5 +107,17 @@
   .app-sidebar__toggle-btn {
     display: block;
     align-self: flex-end;
+  }
+
+  .app-shell[data-collapsed="false"] .app-sidebar__toggle-btn {
+    align-self: center;
+  }
+
+  .app-shell[data-collapsed="true"] .app-sidebar__toggle-btn {
+    align-self: center;
+  }
+
+  .hidden {
+    display: none;
   }
 }

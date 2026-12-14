@@ -47,6 +47,7 @@
 .button--secondary.edit-button,
 .button--secondary.read-button {
   background: var(--color-primary-subtle);
+  border: var(--border-width-thin) solid var(--color-border);
 }
 
 .button--secondary.edit-button:hover,
@@ -54,31 +55,24 @@
   background: var(--color-primary-subtle-hover);
 }
 
-.button--secondary.hide-show-footer-buttons {
-  background: radial-gradient(
-    circle,
-    var(--color-surface) 30%,
-    var(--color-primary)
-  );
-}
 
 .button.note-title--button {
   background: none;
-  padding-block: var(--space-xs);
+  padding: var(--space-xs);
 }
 
 /* Notification buttons */
 .button.button--success {
   background: var(--color-success-subtle);
-  color: var(--color-text-inverse);
+  color: var(--color-success-strong);
 }
 
 .button.button--warning {
   background: var(--color-warning-subtle);
-  color: var(--color-text-primary);
+  color: var(--color-warning);
 }
 
 .button.button--danger {
   background: var(--color-warning-subtle);
-  color: var(--color-text-inverse);
+  color: var(--color-danger);
 }

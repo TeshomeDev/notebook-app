@@ -1,6 +1,6 @@
 const elements = {
   menu: document.querySelector(".hamburger-menu"),
-  sidebar: document.querySelector(".sidebar"),
+  appSidebar: document.querySelector(".app-sidebar"),
 };
 
 export function insertClipboardData(clipboardData) {
@@ -47,14 +47,53 @@ export function syncHamburgerMenuState() {
     ".hamburger-menu__bar",
   );
 
-  if (elements.sidebar.classList.contains("is-menu-open")) {
+  if (elements.appSidebar.classList.contains("is-menu-open")) {
     hamburgerMenuBars.forEach((bar) => {
       bar.classList.add("menu-open");
     });
-    elements.sidebar.scrollTop = 0;
+    elements.appSidebar.scrollTop = 0;
   } else {
     hamburgerMenuBars.forEach((bar) => {
       bar.classList.remove("menu-open");
     });
   }
+}
+
+export function showEditorState(activeState) {
+  const states = {
+    welcome: document.querySelector('[data-editor-state="welcome"]'),
+    emptyNote: document.querySelector('[data-state="empty-note"]'),
+    editor: document.querySelector('[data-editor-state="note-editor"]'),
+  };
+
+  if (!states.welcome || !states.emptyNote || !states.editor) return;
+
+  Object.values(states).forEach((el) => el.classList.add("hidden"));
+
+  if (states[activeState]) {
+    states[activeState].classList.remove("hidden");
+  }
+}
+
+export function togglePopoverState(popoverEl, triggerBtn, isOpen) {
+  if (!popoverEl || !triggerBtn) return;
+
+  popoverEl.setAttribute("data-open", isOpen ? "true" : "false");
+  triggerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+}
+
+export function closeAllPopovers(exceptPopover = null) {
+  document.querySelectorAll('[data-open="true"]').forEach((popover) => {
+    if (popover === exceptPopover) return;
+    popover.setAttribute("data-open", "false");
+
+    const triggerId = popover.id;
+
+    if (triggerId) {
+      const triggerBtn = document.querySelector(
+        `[aria-controls="${triggerId}"]`,
+      );
+      if (triggerBtn) triggerBtn.setAttribute("aria-expanded", "false");
+    }
+  });
 }

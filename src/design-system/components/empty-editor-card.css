@@ -1,15 +1,24 @@
 @import url("../tokens/index.css");
 
 .empty-editor-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 
-  gap: var(--space-2xl);
+  gap: var(--space-xl);
   padding: var(--space-md);
+
+  width: 100%;
+  max-width: 700px;
+  overflow: hidden;
 }
 
 .empty-editor-sub-container {
   position: relative;
   margin: var(--space-md);
+  min-width: 0;
 }
 
 .empty-editor-sub-container::before {
@@ -27,7 +36,7 @@
 
 .empty-editor--title {
   font-family: "Courier New", Courier, monospace;
-  font-size: var(--text-page-title-size);
+  font-size: var(--text-note-title-size);
   text-shadow: 0 4px 2px var(--color-primary);
 }
 
@@ -45,6 +54,9 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+
+  min-width: 0;
+  align-self: flex-end;
 }
 
 .hidden {
@@ -54,11 +66,5 @@
 @media (min-width: 768px) {
   .empty-editor--title {
     font-size: calc(var(--text-page-title-size)*3);
-  }
-
-  .empty-editor--wish {
-    position: absolute;
-    bottom: var(--space-3xl);
-    right: var(--space-3xl);
   }
 }

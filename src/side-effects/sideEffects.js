@@ -50,14 +50,20 @@ function scheduleNoteSavedNotice() {
 let previousContent = null;
 let previousTitle = null;
 let previousActiveNoteId = null;
+let previousNotes = null;
 
 export function initSideEffectsSubscription() {
   subscribe((state, action) => {
+
+    const currentNotes = state.notes;
     const currentActiveNoteId = state.activeNoteId;
+
+    const isNoteChanged = previousNotes?.length !== currentNotes.length;
     const isActiveNoteIdChanged = currentActiveNoteId !== previousActiveNoteId;
 
-    if (isActiveNoteIdChanged) {
+    if (isActiveNoteIdChanged || isNoteChanged) {
       previousActiveNoteId = currentActiveNoteId ?? null;
+      previousNotes = currentNotes ?? null;
       scheduleAutoSave(() => saveToDisk(state.notes, state.activeNoteId));
     }
 

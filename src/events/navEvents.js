@@ -1,7 +1,9 @@
+import { closeMobileSidebar } from "../ui/layout.js";
 import { renderFeature } from "../ui/router.js";
 
 export function registerNavEvents() {
   const nav = document.querySelector(".app-nav");
+
   if (!nav) {
     return () => {};
   }
@@ -18,6 +20,11 @@ export function registerNavEvents() {
     renderFeature(featureName);
   };
 
+  const handleLinkClick = (event) => {
+    const link = event.target.closest(".app-nav__link");
+    if (link) closeMobileSidebar();
+  };
+
   const handleHashChange = () => {
     const hash = window.location.hash;
     if (hash.startsWith("#/")) {
@@ -27,10 +34,12 @@ export function registerNavEvents() {
   };
 
   nav.addEventListener("click", handleNavClick);
+  nav.addEventListener("click", handleLinkClick);
   window.addEventListener("hashchange", handleHashChange);
 
   return function unregisterNavEvents() {
     nav.removeEventListener("click", handleNavClick);
+    nav.removeEventListener("click", handleLinkClick);
     window.removeEventListener("hashchange", handleHashChange);
   };
 }

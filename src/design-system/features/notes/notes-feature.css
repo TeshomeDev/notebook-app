@@ -1,0 +1,26 @@
+@import url("../../tokens/index.css");
+
+.notes-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 100%;
+  overflow: hidden;
+
+  position: relative;
+}
+
+.notes-feature__icon svg {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media(min-width: 768px) {
+  .notes-feature {
+    grid-template-columns: auto 1fr;
+  }
+}
+

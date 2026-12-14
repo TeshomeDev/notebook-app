@@ -16,6 +16,8 @@ describe("Note Lifecycle", () => {
     vi.useFakeTimers();
     vi.resetModules();
 
+    window.confirm = vi.fn(() => true);
+
     window.matchMedia = vi.fn().mockImplementation((query) => ({
       matches: false,
       media: query,
@@ -30,6 +32,14 @@ describe("Note Lifecycle", () => {
 
     await import("../../src/app.js");
     document.dispatchEvent(new Event("DOMContentLoaded"));
+
+    window.location.hash = "#/notes";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+
+    await vi.waitFor(() => {
+      if (!document.querySelector(".notes-feature"))
+        throw new Error("Notes feature not mounted");
+    });
   });
 
   afterEach(() => {
@@ -39,6 +49,7 @@ describe("Note Lifecycle", () => {
   describe("Create note:", () => {
     it("creates a note when a user clicks Add note button", () => {
       const addNoteButton = document.querySelector('[data-action="add-note"]');
+
       expect(addNoteButton).not.toBeNull();
 
       addNoteButton.click();
@@ -136,10 +147,10 @@ describe("Note Lifecycle", () => {
   });
 
   describe("Delete note", () => {
-    it("deletes a note when delete button is clicked", () => {
+    it("deletes a note when delete button is clicked and confirmed", () => {
       document.querySelector('[data-action="add-note"]').click();
       // Setup: domain rule blocks a second note creation when content is empty.
-      // jsdom can't simulate contentEditable tyying reliably,
+      // jsdom can't simulate contentEditable typing reliably,
       // so I dispatch directly however the tested action is still real click.
       stateManager.dispatch({
         type: "CONTENT_UPDATED",
@@ -159,6 +170,30 @@ describe("Note Lifecycle", () => {
       expect(stateManager.getState().notes).toHaveLength(1);
       expect(remainingNotes[0].id).toBe(secondId);
       expect(remainingNotes[0].id).not.toBe(firstId);
+    });
+
+    it("keeps when cancelled", () => {
+      window.confirm = vi.fn(() => false);
+      document.querySelector('[data-action="add-note"]').click();
+      stateManager.dispatch({
+        type: "CONTENT_UPDATED",
+        payload: { content: "updated content" },
+      });
+      document.querySelector('[data-action="add-note"]').click();
+
+      const firstId = stateManager.getState().notes[0].id;
+      const secondId = stateManager.getState().notes[1].id;
+
+      expect(stateManager.getState().notes).toHaveLength(2);
+
+      document.querySelector(".menu-button").click();
+      document.querySelector(".confirm-delete-btn").click();
+
+      const remainingNotes = stateManager.getState().notes;
+
+      expect(stateManager.getState().notes).toHaveLength(2);
+      expect(remainingNotes[0].id).toBe(firstId);
+      expect(remainingNotes[1].id).toBe(secondId);
     });
   });
 });

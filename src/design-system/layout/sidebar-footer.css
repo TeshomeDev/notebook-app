@@ -16,3 +16,9 @@
   align-items: center;
   gap: var(--space-xs);
 }
+
+@media(min-width: 768px) {
+.app-shell[data-collapsed="true"]  .sidebar-footer {
+  display: none;
+}
+}
