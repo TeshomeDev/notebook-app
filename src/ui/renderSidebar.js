@@ -1,11 +1,10 @@
 import { stateManager, subscribe } from "../state/state.js";
 
-const elements = {
-  sidebar: document.querySelector(".sidebar"),
-  noteList: document.querySelector(".note-list"),
-};
-
 export function renderSidebar(state) {
+  const elements = {
+    sidebar: document.querySelector(".notes-feature__sidebar"),
+    noteList: document.querySelector(".notes-feature__list"),
+  };
   const notes = state.notes;
   const activeNoteId = state.activeNoteId;
 
@@ -36,8 +35,17 @@ export function renderSidebar(state) {
 
       container.innerHTML = `
       <div class="note note-cards" data-id="${note.id}">
-          <button class="button note-title note-title--button" >
-          </button>
+          <div class="note-title__group">
+            <span class="notes-feature__icon" data-icon="noteFile">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text preview-icon"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            </span>
+            <div class="note-cards__content">
+              <button class="button note-title note-title--button" >
+              </button>
+              <p class="note-cards__content-timestamp">Edited at</p>
+            </div>
+
+          </div>
 
           <button class="menu-button" aria-label="More options for ${note.title}">
             &#8942
@@ -45,10 +53,10 @@ export function renderSidebar(state) {
       </div>
 
       <div class="delete-banner-hidden hidden">
-        <p aria-live="polite" class="delete-message"></p>
+        <p aria-live="polite" class="delete-message">Delete this note?</p>
         <div class="delete-buttons">
-          <button class="confirm-delete-btn">Yes</button>
-          <button class="cancel-delete-btn">No</button>
+          <button class="confirm-delete-btn yes">Delete</button>
+          <button class="cancel-delete-btn no">Cancel</button>
         </div>
       </div>`;
 
@@ -79,7 +87,8 @@ let sidebarPreviousNotes = null;
 let sidebarPreviousActiveNoteId = null;
 
 export function initSidebarSubscription() {
-  subscribe((state) => {
+  renderSidebar(stateManager.getState());
+  return subscribe((state) => {
     if (
       state.notes !== sidebarPreviousNotes ||
       state.activeNoteId !== sidebarPreviousActiveNoteId

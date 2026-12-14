@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 import { STORAGE_KEYS } from "../../src/constants/storage-keys.js";
 
 test("user creates a note and it persists reload", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#/notes");
+
+  await page.waitForSelector(".notes-feature");
 
   await page.locator('[data-action="add-note"]').click();
 
@@ -26,9 +28,10 @@ test("user creates a note and it persists reload", async ({ page }) => {
 test("user deletes a note and it stays deleted after reload", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#/notes");
 
   await page.locator('[data-action="add-note"]').click();
+
   await expect(page.locator(".note-container-wrapper")).toHaveCount(1);
 
   await expect
@@ -41,6 +44,7 @@ test("user deletes a note and it stays deleted after reload", async ({
     })
     .toBe(1);
 
+  page.on("dialog", (dialog) => dialog.accept());
   await page.locator(".menu-button").click();
   await page.locator(".confirm-delete-btn").click();
 
@@ -64,7 +68,7 @@ test("user deletes a note and it stays deleted after reload", async ({
 });
 
 test("user edits a note and it persists on page reload", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#/notes");
 
   await page.locator('[data-action="add-note"]').click();
   await expect(page.locator(".note-container-wrapper")).toHaveCount(1);

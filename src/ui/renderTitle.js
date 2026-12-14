@@ -1,30 +1,30 @@
-
-import { subscribe } from "../state/state.js";
-
-
-const elements = {
-  activeNoteTitle: document.querySelector(".editable--title")
-};
+import { stateManager, subscribe } from "../state/state.js";
 
 let lastRenderedTitle = null;
 
 export function renderTitle(state) {
-  const activeNote = state.notes.find(note => note.id === state.activeNoteId);
+  const activeNoteTitle = document.querySelector(".editable--title");
+  const activeNote = state.notes.find((note) => note.id === state.activeNoteId);
   if (!activeNote) {
     lastRenderedTitle = null;
-    elements.activeNoteTitle.textContent = "";
+    activeNoteTitle.textContent = "";
     return;
+  }
+
+  if (activeNote) {
+    activeNoteTitle.dataset.id = activeNote.id;
   }
 
   if (lastRenderedTitle !== activeNote.title) {
     lastRenderedTitle = activeNote.title;
   }
 
-  if (document.activeElement !== elements.activeNoteTitle) {
-    elements.activeNoteTitle.innerHTML = activeNote.title;
+  if (document.activeElement !== activeNoteTitle) {
+    activeNoteTitle.innerHTML = activeNote.title;
   }
 }
 
 export function initTitleSubscription() {
-  subscribe(state => renderTitle(state));
+  renderTitle(stateManager.getState());
+  return subscribe((state) => renderTitle(state));
 }

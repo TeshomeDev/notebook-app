@@ -7,37 +7,66 @@
 
 .delete-banner-hidden {
   position: absolute;
-  top: 2.2rem;
+  top: var(--size-4);
   right: 0;
   z-index: 9999;
 
   font-size: var(--font-label-size);
 
-  background-color: var(--color-background-popover);
-  padding: var(--space-sm);
+  background-color: var(--color-background);
+  padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 2px var(--color-active);
+  border: var(--border-width-thin) solid var(--color-border);
+   box-shadow: 2px 2px 16px rgba(0, 0, 0, 0.2);
 
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  min-width: var(--size-7);
  }
 
  .hidden {
   display: none;
  }
 
+ .delete-message {
+  padding: var(--space-sm);
+ }
+
  .delete-buttons {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-
+  gap: var(--space-sm);
   padding-inline: var(--space-xs);
  }
 
  .delete-buttons button {
-  border: none;
-  background-color: transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  padding: var(--space-xs) var(--space-sm);
 
-  padding: var(--space-xs);
+  transition: border 0.3s ease;
  }
+
+.delete-buttons .yes {
+  border: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-danger-subtle);
+  color: var(--color-danger-strong);
+ }
+
+ .delete-buttons .yes:hover {
+  border: var(--border-width-thin) solid var(--color-danger);
+ }
+
+ .delete-buttons .no {
+  border: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-notice-subtle);
+  color: var(--color-notice-strong);
+ }
+
+ .delete-buttons .no:hover {
+  border: var(--border-width-thin) solid var(--color-notice);
+ }
+
+

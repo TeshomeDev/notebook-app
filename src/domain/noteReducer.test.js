@@ -51,7 +51,7 @@ describe("noteReducer", () => {
       expect(newState.activeNoteId).toBe("2");
       expect(newState.isEditMode).toBe(true);
       expect(newState.noticeMessage).toBe(
-        "You can't create note when empty note exists.",
+        "Empty note exists",
       );
     });
   });

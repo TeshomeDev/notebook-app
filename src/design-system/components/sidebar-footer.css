@@ -4,7 +4,6 @@
   font-family: var(--font-family-base);
   font-size: var(--text-label-size);
 
-  color: var(--color-text-muted);
   background: var(--color-background);
   border-top: var(--border-width-medium) solid var(--color-border);
 
@@ -13,7 +12,8 @@
 }
 
 .sidebar-footer p {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
 }
 
 .contact-links {

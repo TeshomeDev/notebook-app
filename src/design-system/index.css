@@ -1,5 +1,7 @@
-
-
 @import url("./base.css");
 @import url("./layout/index.css");
 @import url("./components/index.css");
+@import url("./features/notes/index.css");
+@import url("./features/home/index.css");
+@import url("./features/attendance/index.css");
+@import url("./features/timetable-feature/index.css");

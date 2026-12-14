@@ -56,4 +56,10 @@ export const useCases = {
       payload: { id: noteId },
     });
   },
+
+  deselectNote() {
+    stateManager.dispatch({
+      type: "NOTE_DESELECTED",
+    });
+  },
 };

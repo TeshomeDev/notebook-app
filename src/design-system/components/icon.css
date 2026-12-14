@@ -1,0 +1,18 @@
+@import url("../tokens/index.css");
+
+.icon {
+  width: 15px;
+  height: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-red {
+  color: var(--color-danger);
+}
+
+.icon-black {
+  color: var(--color-text-primary);
+}

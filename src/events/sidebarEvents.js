@@ -1,73 +1,66 @@
-
 import { useCases } from "../use-cases/use-cases.js";
 import { putCursorAtEnd } from "../ui/helpers.js";
 import {
-  toggleMobileMenu,
   closeMobileSidebar,
   openDeleteBanner,
   hideAllDeleteBanners,
-  cancelDeletion
- } from "../ui/layout.js";
-
-
-
- const elements = {
-   sidebar: document.querySelector(".sidebar"),
-   notePreview: document.querySelector(".note-preview"),
-   menu: document.querySelector(".hamburger-menu"),
-   noteList: document.querySelector(".note-list"),
-   createNoteButton: document.querySelector(".add-note-button"),
-   noteEditor: document.querySelector('[data-action="note-editor"]'),
-   sidebarCloseBtn: document.querySelector(".js-sidebar-close-btn"),
- };
-
+  cancelDeletion,
+} from "../ui/layout.js";
 
 export function registerSidebarEvents() {
+  const elements = {
+    sidebar: document.querySelector(".notes-feature__sidebar"),
+    noteList: document.querySelector(".notes-feature__list"),
+    createNoteButton: document.querySelector(".add-note-button"),
+    noteEditor: document.querySelector('[data-action="note-editor"]'),
+    sidebarCloseBtn: document.querySelector(".js-sidebar-close-btn"),
+  };
 
-  elements.menu.addEventListener("click", () => {
-    toggleMobileMenu();
-  });
-  
-  elements.sidebarCloseBtn.addEventListener("click", closeMobileSidebar);
-
-  elements.createNoteButton.addEventListener("click", () => {
+  const handleCreateNote = () => {
     useCases.addNote();
     elements.noteEditor.focus();
     putCursorAtEnd(elements.noteEditor);
     closeMobileSidebar();
-  });
+  };
 
-  elements.noteList.addEventListener("click", (e) => {
+  const handleNoteListClick = (e) => {
     const noteContainer = e.target.closest(".note-container-wrapper");
-    if(!noteContainer) return;
-
+    if (!noteContainer) return;
 
     const clickedMenuButton = e.target.closest(".menu-button");
-    if(clickedMenuButton) {
-      e.stopPropagation();
 
+    if (clickedMenuButton) {
       openDeleteBanner(noteContainer);
       return;
     }
 
     const clickedCancelDelete = e.target.closest(".cancel-delete-btn");
-    if(clickedCancelDelete) {
+    if (clickedCancelDelete) {
       e.stopPropagation();
 
       cancelDeletion(noteContainer);
+      closeMobileSidebar();
+      hideAllDeleteBanners();
+
       return;
     }
-
 
     const clickedConfirmDelete = e.target.closest(".confirm-delete-btn");
-    if(clickedConfirmDelete) {
+    if (clickedConfirmDelete) {
       e.stopPropagation();
+      const isConfirmed = window.confirm(
+        "Are you sure you want to delete this note?",
+      );
 
-      useCases.deleteNote(noteContainer.dataset.id);
-      closeMobileSidebar();
+      if (isConfirmed) {
+        useCases.deleteNote(noteContainer.dataset.id);
+        closeMobileSidebar();
+        hideAllDeleteBanners();
+      }
+
+      hideAllDeleteBanners();
       return;
     }
-
 
     const clickedButton = e.target.closest(".note");
     if (!clickedButton) return;
@@ -75,9 +68,10 @@ export function registerSidebarEvents() {
     useCases.selectNote(clickedButton.dataset.id);
     closeMobileSidebar();
     return;
-  });
+  };
 
-  document.addEventListener("click", (e) => {
+  const handleDocumentClick = (e) => {
+    e.stopPropagation();
     const isdeleteBannerClicked = e.target.closest(".delete-banner-hidden");
     const isMenuButtonClicked = e.target.closest(".menu-button");
 
@@ -91,5 +85,15 @@ export function registerSidebarEvents() {
     if (!clickedInsideSidebar && !clickedInsideHamburgerMenu) {
       closeMobileSidebar();
     }
-  });
+  };
+
+  elements.createNoteButton.addEventListener("click", handleCreateNote);
+  elements.noteList.addEventListener("click", handleNoteListClick);
+  document.addEventListener("click", handleDocumentClick);
+
+  return function unregisterSidebarEvents() {
+    elements.createNoteButton.removeEventListener("click", handleCreateNote);
+    elements.noteList.removeEventListener("click", handleNoteListClick);
+    document.removeEventListener("click", handleDocumentClick);
+  };
 }

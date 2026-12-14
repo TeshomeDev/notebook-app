@@ -1,6 +1,7 @@
 @import url("../tokens/index.css");
 .app-sidebar {
   border-top-right-radius: var(--size-1);
+  background-color: var(--color-surface);
 }
 
 .app-sidebar__controls {
@@ -17,7 +18,7 @@
 .app-sidebar__close-btn {
   border: none;
   border-radius: var(--radius-full);
-  background-color: inherit;
+  background: inherit;
   padding: var(--space-xs);
 }
 
@@ -30,7 +31,6 @@
   border: none;
   padding: var(--space-xs);
   border-radius: var(--size-1);
-  cursor: not-allowed;
 }
 
 .app-sidebar__toggle-btn svg {
@@ -38,4 +38,51 @@
   width: 20px;
   height: 20px;
   vertical-align: middle;
+}
+
+.app-nav {
+  flex: 1;
+  padding: var(--space-sm);
+}
+
+.app-nav__list {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.app-nav__link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.app-nav__link:hover {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-text-primary);
+}
+
+.app-nav__link[aria-current="page"] {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-md);
+  border-bottom: var(--border-width-thin) solid var(--color-primary);
+}
+
+.app-nav__icon svg {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

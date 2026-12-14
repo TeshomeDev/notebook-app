@@ -17,7 +17,7 @@ export function noteReducer(state, action) {
       return {
         ...state,
         activeNoteId: action.payload.activeNoteId,
-        noticeMessage: "You can't create note when empty note exists.",
+        noticeMessage: "Empty note exists",
         isEditMode: true,
       };
     }
@@ -87,6 +87,13 @@ export function noteReducer(state, action) {
         ...state,
         activeNoteId: action.payload.id,
         isEditMode: false,
+      };
+    }
+
+    case "NOTE_DESELECTED": {
+      return {
+        ...state,
+        activeNoteId: null,
       };
     }
 
