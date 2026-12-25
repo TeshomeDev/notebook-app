@@ -77,7 +77,6 @@
   letter-spacing: var(--letter-spacing-tight);
 
   padding: var(--space-xs);
-  /* padding-inline-start: 0; */
   background: none;
   border: none;
   outline: none;

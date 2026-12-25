@@ -14,11 +14,8 @@ export function registerPopoverEvents() {
   };
 
   const handleMoreOptionsBtnClick = () => {
-
-
     closeAllPopovers(popover);
     const isOpen = popover.getAttribute("data-open") === "true";
-console.log(isOpen);
 
     togglePopover(!isOpen);
   };

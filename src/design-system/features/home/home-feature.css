@@ -106,7 +106,6 @@
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-md);
   background: var(--color-background-light-dark);
-  border-top: var(--border-width-thin) solid var(--color-notice);
 
   font-size: var(--text-caption-size);
   color: var(--color-text-secondary);
