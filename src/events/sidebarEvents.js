@@ -1,11 +1,10 @@
 import { useCases } from "../use-cases/use-cases.js";
-import { putCursorAtEnd } from "../ui/helpers.js";
 import {
-  closeMobileSidebar,
-  openDeleteBanner,
-  hideAllDeleteBanners,
-  cancelDeletion,
-} from "../ui/layout.js";
+  closeAllPopovers,
+  putCursorAtEnd,
+  togglePopoverState,
+} from "../ui/helpers.js";
+import { closeMobileSidebar } from "../ui/layout.js";
 
 export function registerSidebarEvents() {
   const elements = {
@@ -30,7 +29,10 @@ export function registerSidebarEvents() {
     const clickedMenuButton = e.target.closest(".menu-button");
 
     if (clickedMenuButton) {
-      openDeleteBanner(noteContainer);
+      const popover = noteContainer.querySelector(".delete-banner-hidden");
+      const isOpen = popover.getAttribute("data-open") === "true";
+      closeAllPopovers(popover);
+      togglePopoverState(popover, clickedMenuButton, !isOpen);
       return;
     }
 
@@ -38,9 +40,12 @@ export function registerSidebarEvents() {
     if (clickedCancelDelete) {
       e.stopPropagation();
 
-      cancelDeletion(noteContainer);
       closeMobileSidebar();
-      hideAllDeleteBanners();
+
+      const popover = noteContainer.querySelector(".delete-banner-hidden");
+      const menuBtn = noteContainer.querySelector(".menu-button");
+
+      togglePopoverState(popover, menuBtn, false);
 
       return;
     }
@@ -55,35 +60,49 @@ export function registerSidebarEvents() {
       if (isConfirmed) {
         useCases.deleteNote(noteContainer.dataset.id);
         closeMobileSidebar();
-        hideAllDeleteBanners();
+
+        const popover = noteContainer.querySelector(".delete-banner-hidden");
+        togglePopoverState(
+          popover,
+          noteContainer.querySelector(".menu-button"),
+          false,
+        );
       }
 
-      hideAllDeleteBanners();
+      const popover = noteContainer.querySelector(".delete-banner-hidden");
+      togglePopoverState(
+        popover,
+        noteContainer.querySelector(".delete-banner-hidden"),
+        false,
+      );
       return;
     }
 
     const clickedButton = e.target.closest(".note");
-    if (!clickedButton) return;
 
-    useCases.selectNote(clickedButton.dataset.id);
-    closeMobileSidebar();
+    if (clickedButton) {
+      useCases.selectNote(clickedButton.dataset.id);
+      closeMobileSidebar();
+    }
+
     return;
   };
 
   const handleDocumentClick = (e) => {
     e.stopPropagation();
-    const isdeleteBannerClicked = e.target.closest(".delete-banner-hidden");
-    const isMenuButtonClicked = e.target.closest(".menu-button");
 
-    if (!isdeleteBannerClicked && !isMenuButtonClicked) {
-      hideAllDeleteBanners();
-    }
+    const menuBtn = e.target.closest(".menu-button");
+    const popover = e.target.closest(".delete-banner-hidden");
 
-    const clickedInsideSidebar = e.target.closest(".sidebar");
-    const clickedInsideHamburgerMenu = e.target.closest(".hamburger-menu");
+    if (!menuBtn && !popover) {
+      document
+        .querySelectorAll('.delete-banner-hidden[data-open="true"]')
+        .forEach((popover) => {
+          const wrapper = popover.closest(".note-container-wrapper");
 
-    if (!clickedInsideSidebar && !clickedInsideHamburgerMenu) {
-      closeMobileSidebar();
+          const menuBtn = wrapper?.querySelector(".menu-button");
+          if (menuBtn) togglePopoverState(popover, menuBtn, false);
+        });
     }
   };
 

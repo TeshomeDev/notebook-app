@@ -52,7 +52,7 @@ export function renderSidebar(state) {
           </button>
       </div>
 
-      <div class="delete-banner-hidden hidden">
+      <div class="delete-banner-hidden data-open="false">
         <p aria-live="polite" class="delete-message">Delete this note?</p>
         <div class="delete-buttons">
           <button class="confirm-delete-btn yes">Delete</button>
