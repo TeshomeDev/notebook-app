@@ -135,41 +135,17 @@ export function mountNotesFeature(container) {
 
   mountIcons();
 
-  const cleanups = [];
-
-  cleanups.push(initTitleSubscription());
-  cleanups.push(initEditorSubscription());
-  cleanups.push(initSidebarSubscription());
-  cleanups.push(initNoticeSubscription());
-  cleanups.push(initNotesLayoutSubscription());
-  cleanups.push(registerEditorEvents());
-  cleanups.push(registerSidebarEvents());
-  cleanups.push(registerToolbarEvents());
-  cleanups.push(registerPopoverEvents());
-
-  // const unsubscribeTitle = initTitleSubscription();
-  // if (unsubscribeTitle) cleanups.push(unsubscribeTitle);
-
-  // const unsubscribeEditor = initEditorSubscription();
-  // if (unsubscribeEditor) cleanups.push(unsubscribeEditor);
-
-  // const unsubscribeSidebar = initSidebarSubscription();
-  // if (unsubscribeSidebar) cleanups.push(unsubscribeSidebar);
-
-  // const unsubscribeNotice = initNoticeSubscription();
-  // if (unsubscribeNotice) cleanups.push(unsubscribeNotice);
-
-  // const unsubscribeNotesLayout = initNotesLayoutSubscription();
-  // if (unsubscribeNotesLayout) cleanups.push(unsubscribeNotesLayout);
-
-  // const unregisterEditorEvents = registerEditorEvents();
-  // if (unregisterEditorEvents) cleanups.push(unregisterEditorEvents);
-
-  // const unregisterSidebarEvents = registerSidebarEvents();
-  // if (unregisterSidebarEvents) cleanups.push(unregisterSidebarEvents);
-
-  // const unregisterToolbarEvents = registerToolbarEvents();
-  // if (unregisterToolbarEvents) cleanups.push(unregisterToolbarEvents);
+  const cleanups = [
+    initTitleSubscription(),
+    initEditorSubscription(),
+    initSidebarSubscription(),
+    initNoticeSubscription(),
+    initNotesLayoutSubscription(),
+    registerEditorEvents(),
+    registerSidebarEvents(),
+    registerToolbarEvents(),
+    registerPopoverEvents(),
+  ];
 
   return function unmountNotesFeature() {
     cleanups.forEach((cleanup) => cleanup());

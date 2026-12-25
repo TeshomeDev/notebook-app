@@ -15,7 +15,8 @@ async function initializeApplication() {
   initNoticeHiddenSubscription();
   await stateManager.initializeAppState();
 
-  const cleanups = [registerNavEvents(), registerAppSidebarEvents()];
+  registerNavEvents();
+  registerAppSidebarEvents();
 
   const currentHash = window.location.hash;
 
@@ -26,6 +27,5 @@ async function initializeApplication() {
 
     renderFeature(featureName);
   }
-  window.__globalCleanup = cleanups;
 }
 document.addEventListener("DOMContentLoaded", initializeApplication);

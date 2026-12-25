@@ -13,7 +13,7 @@
   scrollbar-width: thin;
 
   border-right: var(--border-width-thin) solid var(--color-border);
-  background-color: var(--color-surface);
+  background: var(--color-background);
 
   transition: left 0.4s ease;
 }
@@ -115,9 +115,5 @@
 
   .app-shell[data-collapsed="true"] .app-sidebar__toggle-btn {
     align-self: center;
-  }
-
-  .hidden {
-    display: none;
   }
 }

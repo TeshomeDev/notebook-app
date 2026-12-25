@@ -85,6 +85,7 @@ export function togglePopoverState(popoverEl, triggerBtn, isOpen) {
 export function closeAllPopovers(exceptPopover = null) {
   document.querySelectorAll('[data-open="true"]').forEach((popover) => {
     if (popover === exceptPopover) return;
+
     popover.setAttribute("data-open", "false");
 
     const triggerId = popover.id;
