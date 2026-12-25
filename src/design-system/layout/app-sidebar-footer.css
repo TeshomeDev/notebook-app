@@ -1,0 +1,24 @@
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 0;
+}
+
+.contact-links {
+  display: flex;
+}
+
+.contact-links span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+@media(min-width: 768px) {
+.app-shell[data-collapsed="true"]  .sidebar-footer {
+  display: none;
+}
+}
